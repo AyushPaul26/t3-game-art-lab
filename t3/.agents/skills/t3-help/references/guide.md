@@ -20,4 +20,4 @@ Trên Windows, `.\t3lab doctor` kiểm điều kiện cho từng công cụ. Tr�
 - `t3-after-effects-basics` hướng dẫn expression, Render Queue và chuỗi PNG.
 - `t3-photoshop-assets`, `t3-after-effects-scripting` và `t3-unity-vfx-shaders` hướng dẫn theo ứng dụng.
 
-[Xem danh mục và lệnh cài đặt](https://github.com/tuantt-lab/game-art-lab).
+[Xem danh mục và lệnh cài đặt](https://github.com/tuantt-lab/t3-game-art-lab).

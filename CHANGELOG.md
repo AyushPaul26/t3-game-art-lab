@@ -2,6 +2,12 @@
 
 Xem [phiên bản hiện hành](t3/VERSION) và [nhật ký T3](t3/CHANGELOG.md).
 
+## Chưa phát hành
+
+- Phát hành theo giấy phép MIT. Thêm quy tắc ứng xử và hướng dẫn đóng góp tiếng Việt, tiếng Anh.
+- Viết lại README hai ngôn ngữ, mẫu issue và mẫu pull request. Nêu cách chạy bộ cài khi Windows chặn script.
+- CI kiểm lỗi Python bằng Ruff.
+
 ## 0.12.0 — 2026-12-07
 
 - Thêm skill và hướng dẫn tối ưu token cho agent art và animation, gồm nạp ngữ cảnh theo nhu cầu, prompt caching, chọn model và xử lý tác vụ theo lô.

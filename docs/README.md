@@ -19,5 +19,5 @@
 
 - [Kiến trúc](architecture.md) và [lộ trình](roadmap.md)
 - [Danh mục skill T3](../t3/README.md) và [tài liệu CLI Lab](../lab/docs/README.md)
-- [Cách sửa repo](../CONTRIBUTING.md)
+- [Cách đóng góp](../CONTRIBUTING.md), [quy tắc ứng xử](../CODE_OF_CONDUCT.md) và [báo lỗi bảo mật](../SECURITY.md)
 - [Góp vào Lab cùng AI](contributors/README.md)

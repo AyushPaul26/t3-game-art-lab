@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Lỗi bảo mật / Security problem
+    url: https://github.com/tuantt-lab/t3-game-art-lab/security/policy
+    about: Không ghi chi tiết trong issue công khai / Do not put details in a public issue

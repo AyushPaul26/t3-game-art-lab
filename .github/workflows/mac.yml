@@ -29,12 +29,14 @@ jobs:
       PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install into a temporary home
         run: |
-          test_home=$(mktemp -d "$RUNNER_TEMP/game-art-lab.XXXXXX")
+          test_home=$(mktemp -d "$RUNNER_TEMP/t3-game-art-lab.XXXXXX")
           test_home=$(cd "$test_home" && pwd -P)
           ./setup.sh --home "$test_home"
           ./setup.sh --apply --home "$test_home"

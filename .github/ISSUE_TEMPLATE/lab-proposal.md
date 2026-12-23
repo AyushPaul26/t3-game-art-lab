@@ -1,13 +1,17 @@
 ---
-name: Đề xuất cải tiến Lab
-about: Ý mới, luật mới, mảng mới hoặc chỗ đang làm chưa tốt
-labels: proposal
+name: Đề xuất tính năng / Feature request
+about: Skill, công cụ mới hoặc chỗ cần cải tiến / A new skill or tool, or something to improve
+labels: enhancement
 ---
 
-**Đang thấy gì** (việc nào khó, chậm hay sai; bằng chứng nếu có)
+<!-- Viết tiếng Việt hoặc tiếng Anh. / Write in Vietnamese or English. -->
 
-**Đề xuất**
+**Vấn đề đang gặp / The problem**
 
-**Cách kiểm là tốt hơn**
+<!-- Việc nào khó, chậm hay sai? / Which task is hard, slow or wrong? -->
 
-**Ảnh hưởng tới** (tool, skill hoặc định dạng dữ liệu)
+**Đề xuất / Proposal**
+
+**Cách kiểm là tốt hơn / How to tell it is better**
+
+**Bạn có muốn tự làm không? / Would you like to work on it?**

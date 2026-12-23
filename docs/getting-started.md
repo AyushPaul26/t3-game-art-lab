@@ -7,8 +7,8 @@ Cần Git, Python 3.11 trở lên và trợ lý được liệt kê cho hệ đi
 Dùng PowerShell 5.1 trở lên. Bộ cài đăng ký skill cho Codex và Claude Code.
 
 ```powershell
-git clone https://github.com/tuantt-lab/game-art-lab.git
-cd game-art-lab
+git clone https://github.com/tuantt-lab/t3-game-art-lab.git
+cd t3-game-art-lab
 .\setup.ps1
 .\setup.ps1 -Apply
 .\setup.ps1 -Check
@@ -20,8 +20,8 @@ Dùng [bộ cài T3](../t3/docs/portability.md) khi chỉ cần bản chép skil
 ## macOS (Claude Code)
 
 ```sh
-git clone https://github.com/tuantt-lab/game-art-lab.git
-cd game-art-lab
+git clone https://github.com/tuantt-lab/t3-game-art-lab.git
+cd t3-game-art-lab
 ./setup.sh
 ./setup.sh --apply
 ./setup.sh --check
@@ -51,6 +51,7 @@ Chạy `git pull --ff-only` rồi chạy lại lệnh cài với `-Apply` hoặc
 | Dấu hiệu | Cách kiểm và xử lý |
 | --- | --- |
 | Báo thiếu Python hoặc phiên bản quá cũ | Chạy `python --version` trên Windows hoặc `python3 --version` trên macOS. Trỏ tới Python 3.11 trở lên bằng `-Python <đường-dẫn>` hoặc `--python <đường-dẫn>` nếu máy có nhiều bản. |
+| Windows báo không được chạy script | Chạy `powershell -ExecutionPolicy Bypass -File .\setup.ps1`, thêm `-Apply` để cài. Cách này chỉ áp dụng cho lệnh đó, không đổi cài đặt của máy. |
 | Không tìm thấy lệnh `t3lab` | Mở shell tại thư mục gốc. Chạy `.\t3lab.cmd doctor` trên Windows, `./t3lab.sh doctor` trên macOS hoặc `python3 scripts/t3lab.py doctor` trên Linux. |
 | Lệnh kiểm báo nguồn hoặc đường dẫn đã đổi | Chạy lại lệnh xem trước với `-Rebind` hoặc `--rebind` từ checkout mới, rồi áp dụng với cờ tương ứng. Chạy lệnh kiểm và mở lại phiên trợ lý. |
 | Báo xung đột với file đã sửa tại máy | Xem đúng file được nêu và biên nhận. Lưu riêng phần chỉnh sửa cần giữ trước khi xử lý xung đột, rồi xem trước lại. [Biên nhận Lab](../lab/docs/installation.md) · [Biên nhận Codex](../t3/docs/portability.md) |

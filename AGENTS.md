@@ -1,6 +1,6 @@
 # Game Art Lab
 
-Nói tiếng Việt. Đọc [t3/AGENTS.md](t3/AGENTS.md) khi sửa skill hoặc bộ cài T3 và [lab/AGENTS.md](lab/AGENTS.md) khi sửa công cụ Lab.
+Trả lời bằng ngôn ngữ của người dùng. Đọc [t3/AGENTS.md](t3/AGENTS.md) khi sửa skill hoặc bộ cài T3 và [lab/AGENTS.md](lab/AGENTS.md) khi sửa công cụ Lab.
 
 - Tìm công cụ bằng `t3lab list` và xem đối số bằng `t3lab run <tên> --help`.
 - Giữ asset của khách, cấu hình máy và thông tin đăng nhập ngoài Git.
