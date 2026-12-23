@@ -1,0 +1,20 @@
+root = true
+
+[*]
+charset = utf-8
+insert_final_newline = true
+
+[*.{py,md,json,yml,yaml,toml}]
+indent_style = space
+
+[*.py]
+indent_size = 4
+
+[*.{json,yml,yaml}]
+indent_size = 2
+
+# The Lab keeps original bytes. Do not let editors rewrite them.
+[lab/**]
+insert_final_newline = unset
+end_of_line = unset
+trim_trailing_whitespace = unset

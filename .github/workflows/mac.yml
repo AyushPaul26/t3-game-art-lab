@@ -1,0 +1,46 @@
+name: macOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - setup.sh
+      - t3lab.sh
+      - scripts/**
+      - lab/**
+      - t3/**
+      - .github/workflows/mac.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    name: Install and tests
+    runs-on: macos-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install into a temporary home
+        run: |
+          test_home=$(mktemp -d "$RUNNER_TEMP/game-art-lab.XXXXXX")
+          test_home=$(cd "$test_home" && pwd -P)
+          ./setup.sh --home "$test_home"
+          ./setup.sh --apply --home "$test_home"
+          ./setup.sh --check --home "$test_home"
+          test -f "$test_home/.claude/skills/t3-animation-fundamentals/SKILL.md"
+          test -f "$test_home/.claude/skills/t3-lab/SKILL.md"
+      - run: ./t3lab.sh check
+      - run: ./t3lab.sh run doctor --require animation --require references
+      - run: python scripts/run_tests.py all --jobs 4

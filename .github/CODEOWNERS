@@ -1,0 +1,13 @@
+# Core files need the repo owner's review; everything else is open to any collaborator.
+# Not enforced yet: branch protection needs GitHub Pro for a private personal repo.
+# Until then it only requests the owner's review; see docs/contributors/README.md.
+/t3/                            @tuanttbcr
+/lab/AGENTS.md                  @tuanttbcr
+/lab/config/                    @tuanttbcr
+/lab/tools/spine-authoring/vendor/ @tuanttbcr
+/scripts/                       @tuanttbcr
+/setup.ps1                      @tuanttbcr
+/.github/                       @tuanttbcr
+/AGENTS.md                      @tuanttbcr
+/CLAUDE.md                      @tuanttbcr
+/CONTRIBUTING.md                @tuanttbcr

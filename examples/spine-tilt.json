@@ -1,0 +1,20 @@
+{
+  "skeleton": {"spine": "4.2.43"},
+  "bones": [
+    {"name": "root"},
+    {"name": "pointer", "parent": "root"}
+  ],
+  "animations": {
+    "tilt": {
+      "bones": {
+        "pointer": {
+          "rotate": [
+            {"value": 0},
+            {"time": 0.5, "value": 30},
+            {"time": 1, "value": 0}
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.tmp/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local Lab data is never stored in Git (see lab/.gitignore).
+/lab/library/
+/lab/work/
+/lab/outputs/
+/lab/dist/

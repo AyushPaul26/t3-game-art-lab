@@ -1,0 +1,11 @@
+# Large or private data stays outside Git
+/library/
+/work/
+/outputs/
+/dist/
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+/config/*
+!/config/lab-capabilities.json

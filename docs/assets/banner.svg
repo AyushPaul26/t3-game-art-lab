@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img" aria-label="Game Art Lab">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14161f"/>
+      <stop offset="1" stop-color="#1d2233"/>
+    </linearGradient>
+    <radialGradient id="ball" cx=".38" cy=".32" r=".75">
+      <stop offset="0" stop-color="#ffe0a3"/>
+      <stop offset=".55" stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#e2743a"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="320" rx="18" fill="url(#bg)"/>
+  <g stroke="#3a425c" stroke-width="2">
+    <line x1="640" y1="248" x2="1232" y2="248"/>
+    <path d="M660 248v10M684 248v6M708 248v6M732 248v6M756 248v10M780 248v6M804 248v6M828 248v6M852 248v10M876 248v6M900 248v6M924 248v6M948 248v10M972 248v6M996 248v6M1020 248v6M1044 248v10M1068 248v6M1092 248v6M1116 248v6M1140 248v10M1164 248v6M1188 248v6M1212 248v10"/>
+  </g>
+  <path d="M668 92 C 720 60 744 132 756 226 C 776 96 880 24 948 226 C 968 134 1040 92 1092 226 C 1112 176 1152 160 1188 226" fill="none" stroke="#5b678f" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/>
+  <g fill="#ffb347">
+    <circle cx="668" cy="92" r="17" opacity=".20"/>
+    <circle cx="704" cy="90" r="17" opacity=".26"/>
+    <circle cx="734" cy="134" r="17" opacity=".32"/>
+    <ellipse cx="756" cy="232" rx="24" ry="11" opacity=".50"/>
+    <circle cx="792" cy="132" r="17" opacity=".30"/>
+    <circle cx="840" cy="94" r="17" opacity=".42"/>
+    <circle cx="890" cy="106" r="17" opacity=".50"/>
+    <circle cx="926" cy="164" r="17" opacity=".56"/>
+    <ellipse cx="948" cy="231" rx="23" ry="12" opacity=".66"/>
+    <circle cx="994" cy="152" r="17" opacity=".60"/>
+    <circle cx="1044" cy="150" r="17" opacity=".74"/>
+    <ellipse cx="1092" cy="230" rx="22" ry="13" opacity=".82"/>
+  </g>
+  <circle cx="1148" cy="183" r="19" fill="url(#ball)"/>
+  <g fill="#8fb7ff">
+    <path d="M756 270l8 8-8 8-8-8zM948 270l8 8-8 8-8-8zM1092 270l8 8-8 8-8-8z"/>
+  </g>
+  <g font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+    <text x="64" y="146" font-size="60" font-weight="700" fill="#f4f1ea">Game Art Lab</text>
+    <text x="66" y="194" font-size="25" fill="#b9c1d9">Art, animation &amp; VFX all in one: quy trình</text>
+    <text x="66" y="228" font-size="25" fill="#b9c1d9">và công cụ cho AI làm game art cùng artist.</text>
+  </g>
+</svg>

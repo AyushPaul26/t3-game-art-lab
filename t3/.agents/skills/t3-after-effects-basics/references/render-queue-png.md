@@ -1,0 +1,9 @@
+# Render Queue and PNG sequences
+
+1. Set the composition size and frame rate for the receiver. Confirm the layer bounds and enable the transparency grid to inspect the parts that should be transparent.
+2. Select the composition and use `File > Export > Add to Render Queue`. For a test range, adjust the work area first. In Render Settings, check resolution, frame rate, and Time Span. Use `Work Area Only` for the test or `Length of Comp` for the full composition.
+3. Open Output Module and choose `PNG Sequence`. Select `RGB + Alpha` for transparent output and follow the receiver's alpha and color requirements. Choose `Straight (Unmatted)` for a straight-alpha workflow where the option is available. In `Output To`, select an empty destination and keep a numbered filename pattern such as `glow_[####].png`.
+4. Render and inspect the first and last frame numbers against the selected range. Open representative frames to check dimensions, translucency, and edge color on light and dark backgrounds.
+5. Reimport the result as an image sequence in the receiver and set its playback frame rate. In After Effects, use `File > Interpret Footage > Main` to check `Assume This Frame Rate`. Check that the duration and join match your target. A single rendered frame can confirm alpha and dimensions. Use playback to check timing.
+
+[Adobe Render Queue and Output Module](https://helpx.adobe.com/after-effects/desktop/render-and-export/basics-of-rendering-and-exporting/basics-rendering-exporting.html) · [Adobe still-image sequences](https://helpx.adobe.com/after-effects/desktop/render-and-export/render-and-export-images/rendering-exporting-still-images-still.html) · [Adobe import and interpret stills](https://helpx.adobe.com/after-effects/desktop/import-files/import-still-images/preparing-importing-still-images.html)

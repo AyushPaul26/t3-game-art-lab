@@ -1,0 +1,8 @@
+# Machine-local state and generated output
+__pycache__/
+*.pyc
+.venv/
+.tmp/
+*.bak
+*.backup-*
+*.log

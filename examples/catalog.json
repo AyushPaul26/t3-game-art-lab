@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "refs": [
+    {
+      "path": "spine-tilt.json",
+      "sha256": "2298072a0011bdd2de1956aa3d3785f641c2cb0affdd846df76c8abe259526bd",
+      "bytes": 355,
+      "kind": "json",
+      "teaches": "Two-bone example with a single rotation timeline.",
+      "tags": ["spine", "timeline"]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "lab.capabilities/1",
+  "version": "0.12.0",
+  "entryInstructions": ["AGENTS.md", "README.md", "PROJECT_STATE.md"],
+  "capabilities": {
+    "animation": {
+      "workflow": "workflows/adaptive-animation/README.md",
+      "entrypoints": [
+        "tools/motion-study/study.py",
+        "tools/animation-authoring/timelines.py",
+        "tools/animation-authoring/pose_tracks.py"
+      ],
+      "scope": "Inspect Spine JSON exports and prepare numeric tracks for Spine 4.2."
+    },
+    "references": {
+      "workflow": "refs/README.md",
+      "entrypoints": ["tools/refs/refs.py"],
+      "scope": "Find assets in a local reference catalog and verify file hashes."
+    }
+  }
+}

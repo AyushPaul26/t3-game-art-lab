@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "provenance": "Source revision ad21903; exact legacy managed T3 files only. Unknown local edits remain conflicts.",
+  "files": {
+    "skills/t3-after-effects-scripting/SKILL.md": "0c8d97df4901feecf43b61b8aba95afa913ab1c821f22de83020a72572955bc4",
+    "skills/t3-cross-app-handoff/SKILL.md": "113a47eb6e1b41c5332839d86c1090343b6a1c3187f756aedc1fc8d46bd2bb46",
+    "skills/t3-photoshop-assets/SKILL.md": "e1db211e4f7b43a9e2bb46b894d29979b32d54eee36a900e6ac3bfc328102efd",
+    "skills/t3-project-onboarding/SKILL.md": "40635f9d799d953cc2b610c29f661d24adc08f6b60f214857763a32342c247de",
+    "skills/t3-unity-vfx-shaders/SKILL.md": "3f595695a6df6d1d2e90e9132b5b101dbcafd578fab8c4ca7e76ac82a5e1595a"
+  },
+  "globalBlockHashes": [
+    "a4c8549bf71d802642a25af1a0f45e775de8d95ca2a302a2c5d06deab69e83da"
+  ]
+}
