@@ -1,0 +1,27 @@
+{
+ "schema": "t3.review-marks/1",
+ "source": "lantern-v2.json",
+ "sourceSha256": "f3606cd669773d3ab701d4d9b23c202d920599eeabe79d004f33e40e6fe35dfb",
+ "clip": "gust",
+ "fps": 30,
+ "decision": "changes",
+ "marks": [
+  {
+   "frames": [
+    34,
+    96
+   ],
+   "at": 46,
+   "box": [
+    -160.6,
+    -900.6,
+    -6.1,
+    -561.3
+   ],
+   "parts": [
+    "tassel"
+   ],
+   "note": "The tassel swings back as stiffly as the lantern. Let it trail behind and settle last."
+  }
+ ]
+}

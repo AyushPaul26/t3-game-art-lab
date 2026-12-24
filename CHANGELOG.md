@@ -2,8 +2,12 @@
 
 Xem [phiên bản hiện hành](t3/VERSION) và [nhật ký T3](t3/CHANGELOG.md).
 
-## Chưa phát hành
+## 0.13.0 — 2026-12-24
 
+- Thêm vòng soát clip Spine: kiểm lưới, thứ tự vẽ và chuyển động, trang đánh dấu đúng khung, so bản sửa với phần được đánh dấu, gom file bàn giao.
+- Thêm `spine-preview` để xem JSON Spine 4.2 thành video 1×. Người dùng tự tải Spine Runtime.
+- Thêm mẫu đèn lồng chạy trọn vòng, gồm bản lỗi cố ý, bản đã sửa và bản sửa theo dấu.
+- Gộp và bỏ ba skill chung chung. [Chi tiết](t3/CHANGELOG.md)
 - Phát hành theo giấy phép MIT. Thêm quy tắc ứng xử và hướng dẫn đóng góp tiếng Việt, tiếng Anh.
 - Viết lại README hai ngôn ngữ, mẫu issue và mẫu pull request. Nêu cách chạy bộ cài khi Windows chặn script.
 - CI kiểm lỗi Python bằng Ruff.

@@ -26,7 +26,7 @@ SCHEMA = "lab.host-install/1"
 RECEIPT = Path(".animation-vfx-lab/host-install/receipt.json")
 HOSTS = {"codex": ".agents/skills", "claude": ".claude/skills"}
 T3_SKILLS = (
-    "t3-help", "t3-task-workflow", "t3-token-budget", "t3-project-onboarding",
+    "t3-help", "t3-review-loop",
     "t3-animation-fundamentals", "t3-unity-animation", "t3-spine-unity-runtime",
     "t3-after-effects-basics", "t3-after-effects-scripting", "t3-git-lfs-assets",
     "t3-unity-mobile-textures", "t3-unity-asset-organization",
@@ -35,6 +35,9 @@ T3_SKILLS = (
 )
 # Match only known retired registration identities when reading an old receipt.
 RETIRED_T3_DIGESTS = frozenset({
+    "bb7cd0d05b5a7cc881649252c2659acfee45d8a392829fee2b59685b3a07b781",
+    "4323ec3fccf130e736c2bc9cac7dd7e1cdec65e50934e39edf4fe504f3a56078",
+    "8f2516dac54f5d76c48177e56e3ff36ecfc7b5fad00cd43d12aaf0dc255079ed",
     "8d9fe2baca65de222cfa40e29f053be81d20ff433f947f56727293d1e7b2cdee",
     "981e4c90596ec9d6dbf67e1ed95a4f19a7f745dcb35ab412edfa7e8edfa740a1",
     "6d77ce15c9741b8a6a68aebfba72187351299259e76fb7bbd129bc8845e7e59d",

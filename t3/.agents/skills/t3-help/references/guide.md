@@ -10,9 +10,8 @@ Trên Windows, `.\t3lab doctor` kiểm điều kiện cho từng công cụ. Tr�
 
 ## Chọn skill
 
-- `t3-task-workflow` giúp thực hiện và kiểm tra thay đổi trong dự án.
-- `t3-token-budget` giúp chọn nội dung cần nạp và giữ mốc kiểm khi chuyển phiên.
-- `t3-project-onboarding` giúp xác định nguồn, phiên bản và lệnh chạy.
+- `t3-review-loop` hướng dẫn làm và sửa clip Spine: soát bằng số, xem 1×, đánh dấu, chỉ sửa chỗ được đánh dấu, bàn giao.
+- `t3-cross-app-handoff` giúp xác định nguồn, phiên bản và kiểm asset khi chuyển giữa các ứng dụng.
 - `t3-animation-fundamentals` hướng dẫn timing, spacing và cách kiểm chuyển động.
 - `t3-unity-animation` hướng dẫn Animator, Timeline, tween UI và đo hiệu năng animation trên mobile.
 - `t3-spine-unity-runtime` hướng dẫn cài, nhập và phát Spine trong Unity.

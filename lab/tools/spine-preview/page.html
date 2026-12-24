@@ -1,0 +1,98 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body{margin:0;background:#222}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script src="/runtime.js"></script>
+<script>
+// Draws each requested clip frame by frame with the Spine runtime and posts PNGs back to preview.py.
+const post = async (url, body) => {
+  // Posts are repeatable: the same frame always overwrites the same file.
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const answer = await fetch(url, { method: "POST", body });
+      if (answer.ok) return;
+      throw new Error(`${url} answered ${answer.status}`);
+    } catch (error) {
+      if (attempt >= 4) throw error;
+      await new Promise(done => setTimeout(done, 100 * 2 ** attempt));
+    }
+  }
+};
+const failed = error => post("/failed", String(error && error.stack || error));
+window.addEventListener("error", event => failed(event.message));
+(async () => {
+  const job = await (await fetch("/job.json")).json();
+  const canvas = document.getElementById("c");
+  canvas.width = job.width; canvas.height = job.height;
+  const context = new spine.ManagedWebGLRenderingContext(canvas, { alpha: true, preserveDrawingBuffer: true, premultipliedAlpha: false });
+  const gl = context.gl;
+  const renderer = new spine.SceneRenderer(canvas, context);
+  const assets = new spine.AssetManager(context, "/data/");
+  assets.loadJson("skeleton.json");
+  assets.loadTextureAtlas("skeleton.atlas");
+  await assets.loadAll();
+  const atlas = assets.require("skeleton.atlas");
+  const pma = atlas.pages.some(page => page.pma);
+  const data = new spine.SkeletonJson(new spine.AtlasAttachmentLoader(atlas)).readSkeletonData(assets.require("skeleton.json"));
+
+  const start = name => {
+    const skeleton = new spine.Skeleton(data);
+    if (job.skin) skeleton.setSkinByName(job.skin);
+    skeleton.setToSetupPose();
+    const state = new spine.AnimationState(new spine.AnimationStateData(data));
+    state.setAnimation(0, name, false);
+    state.apply(skeleton);
+    skeleton.updateWorldTransform(spine.Physics.reset);
+    return { skeleton, state };
+  };
+  const advance = run => {
+    const dt = 1 / job.fps;
+    run.state.update(dt); run.state.apply(run.skeleton);
+    run.skeleton.update(dt); run.skeleton.updateWorldTransform(spine.Physics.update);
+  };
+  const frames = name => Math.round(data.findAnimation(name).duration * job.fps) + 1;
+
+  // One view for every clip, so clips and versions can be compared.
+  let box = job.camera;
+  if (!box) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const offset = new spine.Vector2(), size = new spine.Vector2();
+    for (const name of job.clips) {
+      const run = start(name);
+      for (let i = 0, n = frames(name); i < n; i++) {
+        if (i) advance(run);
+        // Parked parts are usually hidden by alpha; they must not widen the view.
+        const hidden = run.skeleton.slots.filter(slot => slot.color.a < .02).map(slot => [slot, slot.attachment]);
+        hidden.forEach(([slot]) => { slot.attachment = null; });
+        run.skeleton.getBounds(offset, size, []);
+        hidden.forEach(([slot, attachment]) => { slot.attachment = attachment; });
+        if (!isFinite(size.x) || size.x <= 0) continue;
+        x0 = Math.min(x0, offset.x); y0 = Math.min(y0, offset.y);
+        x1 = Math.max(x1, offset.x + size.x); y1 = Math.max(y1, offset.y + size.y);
+      }
+    }
+    if (!isFinite(x0)) throw new Error("nothing visible in the selected clips");
+    box = [x0, y0, x1 - x0, y1 - y0];
+  }
+  const zoom = Math.max(box[2] / job.width, box[3] / job.height) * (job.camera ? 1 : 1.04);
+  const camera = renderer.camera;
+  camera.position.x = box[0] + box[2] / 2; camera.position.y = box[1] + box[3] / 2;
+  camera.setViewport(job.width, job.height);
+  camera.zoom = zoom;
+  camera.update();
+  // The world box that the picture really covers: a review page maps pixels back with it.
+  const view = [camera.position.x - job.width * zoom / 2, camera.position.y - job.height * zoom / 2, job.width * zoom, job.height * zoom];
+
+  for (const name of job.clips) {
+    const run = start(name);
+    for (let i = 0, n = frames(name); i < n; i++) {
+      if (i) advance(run);
+      gl.clearColor(...job.background, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      renderer.begin(); renderer.drawSkeleton(run.skeleton, pma); renderer.end();
+      const blob = await new Promise(done => canvas.toBlob(done, "image/png"));
+      await post(`/frame/${job.clips.indexOf(name)}/${i}`, blob);
+    }
+  }
+  await post("/done", JSON.stringify({ view, frames: Object.fromEntries(job.clips.map(n => [n, frames(n)])) }));
+})().catch(failed);
+</script>

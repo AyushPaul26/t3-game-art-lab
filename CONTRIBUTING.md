@@ -13,7 +13,7 @@ Cảm ơn bạn đã quan tâm. Issue, pull request và trao đổi có thể vi
 | Codex hoặc Claude Code | Thử một skill trên việc thật, báo chỗ hướng dẫn thiếu hoặc sai |
 | Spine, Photoshop, After Effects hoặc Unity | Kiểm các bước trong skill với đúng phiên bản ứng dụng, bổ sung điều đã kiểm được |
 
-Test không cần ứng dụng đồ họa hay Unity. Với thay đổi lớn, mở issue trao đổi trước để khỏi làm lại.
+Test không cần ứng dụng đồ họa hay Unity. Xem [lộ trình](ROADMAP.md) để chọn việc. Với thay đổi lớn, mở issue trao đổi trước để khỏi làm lại.
 
 ## Cài môi trường
 
@@ -43,8 +43,10 @@ python scripts/run_tests.py all --jobs 4
 `check` kiểm link tương đối, file không nên vào Git và test của CLI. `run_tests.py` chạy test của T3 và Lab. Chạy riêng một nhóm bằng `--filter`:
 
 ```sh
-python scripts/run_tests.py lab --filter motion-study
+python scripts/run_tests.py lab --filter review-loop
 ```
+
+Test dựng video và test đối chiếu Spine Runtime tự bỏ qua, có ghi lý do, khi máy thiếu công cụ. Muốn chạy chúng, xem [cần chuẩn bị](lab/tools/spine-preview/README.md#cần-chuẩn-bị).
 
 Test bộ cài PowerShell chỉ chạy trên Windows. CI chạy lại các lệnh này trên Linux và Windows, thêm macOS khi thay đổi chạm mã, và kiểm lỗi Python bằng Ruff.
 

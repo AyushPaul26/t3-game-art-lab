@@ -13,3 +13,10 @@ desktop.ini
 /lab/work/
 /lab/outputs/
 /lab/dist/
+
+# Local review folders
+/review-*/
+/handoff-*/
+/lantern-*-approval.json
+/lantern-*-marks.json
+/spine-runtime/

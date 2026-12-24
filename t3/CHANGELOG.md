@@ -1,5 +1,10 @@
 # Nhật ký phiên bản T3
 
+## 0.13.0 — 2026-12-24
+
+- Thêm `t3-review-loop`: làm và sửa clip Spine theo vòng có người duyệt, kèm bảng chuyển ghi chú thành chỗ cần sửa.
+- Bỏ `t3-task-workflow` (vòng mới thay thế), `t3-token-budget` (giữ tài liệu và mẫu bàn giao trong `docs/`) và `t3-project-onboarding` (gộp vào `t3-cross-app-handoff`).
+
 ## 0.12.0 — 2026-12-07
 
 - Đăng ký `t3-token-budget` và mẫu bàn giao ngắn để giữ quyết định, phiên bản và bằng chứng kiểm qua các phiên.

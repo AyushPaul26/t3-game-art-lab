@@ -22,7 +22,7 @@ Khi kiểm soát được cấu trúc request, đặt chỉ dẫn và dữ liệ
 ## Khi lịch sử dài hoặc đổi việc
 
 - **Nén ngữ cảnh** khi đang làm tiếp cùng một việc và lịch sử bắt đầu lấn chỗ cho tài liệu hoặc kết quả mới. Dùng tính năng compaction nếu client hỗ trợ. Kiểm lại mục tiêu, phiên bản file, quyết định và kiểm thử còn hiệu lực vì bản nén có thể bỏ chi tiết.
-- **Mở phiên mới** khi chuyển sang một đầu việc khác hoặc cần bắt đầu từ một bàn giao ngắn, xác định rõ phiên bản. Mang theo mục tiêu, ràng buộc, quyết định đã chốt, vị trí file, kết quả kiểm, điểm chưa xác minh và bước tiếp theo. [Mẫu bàn giao](../t3/.agents/skills/t3-token-budget/references/handoff-template.md)
+- **Mở phiên mới** khi chuyển sang một đầu việc khác hoặc cần bắt đầu từ một bàn giao ngắn, xác định rõ phiên bản. Mang theo mục tiêu, ràng buộc, quyết định đã chốt, vị trí file, kết quả kiểm, điểm chưa xác minh và bước tiếp theo. [Mẫu bàn giao](handoff-template.md)
 
 Sau khi nén hoặc mở phiên mới, đọc lại nguồn cho các quyết định còn ảnh hưởng tới đầu ra. Kiểm lại số liệu cache ở request kế tiếp nếu việc tái sử dụng quan trọng. [OpenAI Compaction](https://developers.openai.com/api/docs/guides/compaction) · [Anthropic Context Editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 

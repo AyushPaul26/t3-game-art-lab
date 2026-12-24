@@ -106,9 +106,9 @@ def main():
     legacy_path=legacy_source/'templates/legacy-install.json'
     legacy_data=json.loads(legacy_path.read_text(encoding='utf-8'))
     old=b'Legacy installer test file.\n'
-    legacy_data['files']['skills/t3-project-onboarding/SKILL.md']=hashlib.sha256(old).hexdigest()
+    legacy_data['files']['skills/t3-cross-app-handoff/SKILL.md']=hashlib.sha256(old).hexdigest()
     legacy_path.write_text(json.dumps(legacy_data),encoding='utf-8')
-    target=legacy/'.agents/skills/t3-project-onboarding/SKILL.md';target.parent.mkdir(parents=True);target.write_bytes(old)
+    target=legacy/'.agents/skills/t3-cross-app-handoff/SKILL.md';target.parent.mkdir(parents=True);target.write_bytes(old)
     install(legacy,'-Apply',source=legacy_source,code=2)
     install(legacy,'-Apply','-Upgrade',source=legacy_source)
     backups=list(target.parent.glob('SKILL.md.backup-*'))
@@ -165,14 +165,14 @@ def main():
     upgrade_home=RUN/'recover-existing';install(upgrade_home,'-Apply')
     upgrade_before=files(upgrade_home)
     new_source=source_copy(RUN/'upgrade-source')
-    for relative in ['.agents/skills/t3-help/SKILL.md','.agents/skills/t3-project-onboarding/SKILL.md']:
+    for relative in ['.agents/skills/t3-help/SKILL.md','.agents/skills/t3-cross-app-handoff/SKILL.md']:
         p=new_source/relative
         p.write_text(p.read_text(encoding='utf-8')+'\nNew source revision for recovery test.\n',encoding='utf-8')
     install(upgrade_home,'-Apply','-Upgrade','-TestFailAfter','3',source=new_source,code=1)
     check('failed upgrade restores existing files and already replaced receipt',files(upgrade_home)==upgrade_before)
     partial=install(upgrade_home,'-Apply','-Upgrade','-TestFailAfter','2','-TestRollbackFailAt','1',source=new_source,code=1)
     first=upgrade_home/'.agents/skills/t3-help/SKILL.md'
-    second=upgrade_home/'.agents/skills/t3-project-onboarding/SKILL.md'
+    second=upgrade_home/'.agents/skills/t3-cross-app-handoff/SKILL.md'
     check('rollback continues past one failed restoration',hashlib.sha256(first.read_bytes()).hexdigest()==upgrade_before[str(first.relative_to(upgrade_home))])
     check('incomplete rollback reports failed path and recovery backup','Rollback incomplete' in partial.stderr and 'recovery:' in partial.stderr and str(second) in partial.stderr)
     check('failed rollback preserves previous receipt',hashlib.sha256((upgrade_home/'.codex/t3/installation.json').read_bytes()).hexdigest()==upgrade_before[str(Path('.codex/t3/installation.json'))])

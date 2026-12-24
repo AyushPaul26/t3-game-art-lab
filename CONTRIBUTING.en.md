@@ -13,7 +13,7 @@ Thanks for your interest. Issues, pull requests and discussion can be in English
 | Codex or Claude Code | Try a skill on real work and report where the guide is missing a step or wrong |
 | Spine, Photoshop, After Effects or Unity | Check the steps in a skill against a specific application version and add what you verified |
 
-The tests need no art application and no Unity. For a large change, open an issue first so nobody has to redo work.
+The tests need no art application and no Unity. Pick something from the [roadmap](ROADMAP.md). For a large change, open an issue first so nobody has to redo work.
 
 ## Set up
 
@@ -43,8 +43,10 @@ python scripts/run_tests.py all --jobs 4
 `check` covers relative links, files that should stay out of Git, and the CLI tests. `run_tests.py` runs the T3 and Lab tests. Use `--filter` to run one group:
 
 ```sh
-python scripts/run_tests.py lab --filter motion-study
+python scripts/run_tests.py lab --filter review-loop
 ```
+
+The video test and the Spine runtime comparison skip themselves, with a reason, when a tool is missing. To run them, see [what they need](lab/tools/spine-preview/README.md#cần-chuẩn-bị).
 
 The PowerShell installer tests run only on Windows. CI repeats these commands on Linux and Windows, adds macOS when code changes, and checks Python errors with Ruff.
 

@@ -37,7 +37,7 @@ class Hygiene(unittest.TestCase):
                 self.assertTrue(self.errors(name))
 
     def test_accepts(self):
-        for name in ("lab/tools/a.py", "docs/assets/banner.svg", "lab/docs/work.md", "docs/assets/flow.png"):
+        for name in ("lab/tools/a.py", "docs/assets/banner.svg", "lab/docs/work.md", "docs/assets/flow.png", "examples/lantern/images/body.png"):
             with self.subTest(name):
                 self.assertEqual(self.errors(name), [])
 
@@ -47,7 +47,11 @@ class Hygiene(unittest.TestCase):
                          ["line 2: looks like a credential"])
 
     def test_large_file(self):
-        self.assertTrue(self.errors("a.json", b"x" * (check_hygiene.MAX_BYTES + 1)))
+        large = b"x" * (check_hygiene.MAX_BYTES + 1)
+        self.assertTrue(self.errors("a.json", large))
+        self.assertTrue(self.errors("docs/assets/flow.png", large))
+        self.assertEqual(self.errors("docs/assets/demo.webp", large), [])
+        self.assertTrue(self.errors("docs/assets/demo.webp", b"x" * (check_hygiene.MAX_DEMO_BYTES + 1)))
 
     def test_personal_path_is_a_note(self):
         errors, notes = check_hygiene.inspect("a.md", b"C:/Users/someone/x\nC:/Users/YOUR_USER/x\n")

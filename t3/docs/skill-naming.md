@@ -11,7 +11,7 @@ All names are lowercase words joined by hyphens, starting with `t3-`.
 | --- | --- | --- |
 | Bound to one application | `t3-<application>-<job>` | `t3-photoshop-assets`, `t3-after-effects-scripting`, `t3-unity-vfx-shaders` |
 | Craft knowledge | `t3-<craft>-<job>` | `t3-animation-fundamentals` |
-| Process | `t3-<job>` | `t3-task-workflow`, `t3-project-onboarding`, `t3-cross-app-handoff`, `t3-help` |
+| Process | `t3-<job>` | `t3-review-loop`, `t3-cross-app-handoff`, `t3-help` |
 | Installed by the host installer | fixed | `t3-lab` (Lab tools), `t3-work-assistant` (router) |
 
 - Write the application name in full (`after-effects`, not `ae`), so skills for one application sort together.

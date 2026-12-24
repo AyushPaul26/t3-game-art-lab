@@ -738,10 +738,10 @@ class HostSetupTests(unittest.TestCase):
         else:
             linked.symlink_to(outside, target_is_directory=True)
         self.addCleanup(lambda: linked.rmdir() if os.name == "nt" else linked.unlink())
-        plain = self.home / ".claude/skills/t3-task-workflow"
+        plain = self.home / ".claude/skills/t3-cross-app-handoff"
         plain.mkdir()
         selected = {"t3": {"files": {".claude/skills/t3-help/SKILL.md": "0" * 64,
-                                     ".claude/skills/t3-task-workflow/SKILL.md": "0" * 64}}}
+                                     ".claude/skills/t3-cross-app-handoff/SKILL.md": "0" * 64}}}
         removed = module.prune_empty(self.home, {"claude": selected}, False)
         self.assertEqual([str(plain)], removed)
         self.assertTrue(linked.exists())

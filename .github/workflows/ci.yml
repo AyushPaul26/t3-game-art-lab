@@ -51,7 +51,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python scripts/t3lab.py check
-      - run: python scripts/t3lab.py run doctor --require animation --require references
+      - run: python scripts/t3lab.py run doctor --require review --require animation --require references
       - run: python scripts/run_tests.py all --jobs 4
       - name: Install into a temporary home on Windows
         if: runner.os == 'Windows'

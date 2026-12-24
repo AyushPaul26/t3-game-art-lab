@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review</title>
+<style>
+  :root { color-scheme: dark; --bg: #1a1c21; --panel: #24262e; --line: #3b3f4a; --text: #eceef2; --dim: #a9afbc; --mark: #ffb454; --part: #5ad1c2; --bad: #ff7a7a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; max-width: 1180px; margin: auto; padding: 20px; }
+  @media (max-width: 820px) { main { grid-template-columns: minmax(0, 1fr); padding: 12px; } }
+  h1 { font-size: 17px; margin: 0 0 12px; font-weight: 600; } h2 { font-size: 15px; margin: 0 0 8px; }
+  .dim { color: var(--dim); }
+  .stage { position: relative; width: fit-content; max-width: 100%; margin: auto; touch-action: none; }
+  video { display: block; max-width: 100%; max-height: 68vh; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  button { font: inherit; color: var(--text); background: #343843; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button:hover:not(:disabled) { background: #404552; } button:disabled { opacity: .45; cursor: default; }
+  button.main { background: #b8671b; border-color: #b8671b; } button.ok { background: #1f7a5c; border-color: #1f7a5c; }
+  :focus-visible { outline: 2px solid var(--part); outline-offset: 2px; }
+  input[type=range] { width: 100%; margin: 0; accent-color: var(--mark); }
+  input[type=number] { width: 72px; } input[type=number], textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+  textarea { width: 100%; min-height: 72px; resize: vertical; }
+  section { background: var(--panel); border-radius: 8px; padding: 14px; margin-bottom: 14px; }
+  label.part { display: inline-flex; gap: 6px; align-items: center; margin: 0 12px 6px 0; }
+  #bands { position: relative; height: 16px; margin: 4px 8px 0; }
+  #bands button { position: absolute; top: 2px; height: 12px; min-width: 6px; padding: 0; border: 0; border-radius: 3px; }
+  ol { margin: 0; padding-left: 20px; } li { margin-bottom: 10px; } li button { padding: 2px 8px; font-size: 13px; }
+  .note { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<main>
+  <div>
+    <h1 id="title"></h1>
+    <div class="stage"><video id="video" muted playsinline preload="auto"></video><canvas id="over"></canvas></div>
+    <div id="bands"></div>
+    <input id="seek" type="range" min="0" step="1" value="0">
+    <div class="row"><button id="play"></button><button id="back">◀ 1</button><button id="next">1 ▶</button><span id="at"></span></div>
+    <p class="dim" data-t="help"></p>
+  </div>
+  <div>
+    <section>
+      <h2 data-t="new"></h2>
+      <div id="parts"></div>
+      <div class="row"><span data-t="from"></span><input id="first" type="number" min="0"><span data-t="to"></span><input id="last" type="number" min="0"></div>
+      <textarea id="note"></textarea>
+      <div class="row"><button id="add" class="main" data-t="add"></button><span id="why" class="dim"></span></div>
+    </section>
+    <section><h2 data-t="marks"></h2><ol id="list"></ol><p id="none" class="dim" data-t="none"></p>
+      <div class="row"><button id="save" data-t="save"></button><button id="approve" class="ok" data-t="approve"></button></div>
+      <p class="dim" data-t="keep"></p></section>
+    <section id="machine"><h2 data-t="found"></h2><ol id="found"></ol></section>
+  </div>
+</main>
+<script>
+const D = /*DATA*/null;
+const T = {
+  vi: { play: "Phát 1×", pause: "Dừng", at: (f, n) => `Khung ${f} / ${n}`, help: "Dừng ở khung cần sửa rồi kéo một ô lên hình. Phím cách: phát hoặc dừng. ← →: từng khung.",
+        new: "Đánh dấu chỗ cần sửa", from: "Từ khung", to: "đến", note: "Muốn khác đi thế nào?", add: "Thêm dấu", pick: "Chọn ít nhất một bộ phận", range: "Khoảng khung chưa đúng",
+        marks: "Danh sách sửa", none: "Chưa có dấu nào.", save: "Tải danh sách sửa", approve: "Duyệt bản này", keep: "Chỗ không đánh dấu được hiểu là giữ nguyên. Duyệt được khi danh sách trống.",
+        found: "Máy báo cần nhìn lại", go: "Tới khung", del: "Xoá", frames: (a, b) => a === b ? `khung ${a}` : `khung ${a}–${b}`, sure: "Duyệt đúng bản này? File duyệt sẽ được tải về." },
+  en: { play: "Play 1×", pause: "Pause", at: (f, n) => `Frame ${f} / ${n}`, help: "Stop on the frame to fix, then drag a box on the picture. Space: play or pause. ← →: one frame.",
+        new: "Mark what to change", from: "From frame", to: "to", note: "What should be different?", add: "Add mark", pick: "Choose at least one part", range: "The frame range is not valid",
+        marks: "Change list", none: "No marks yet.", save: "Download change list", approve: "Approve this version", keep: "Anything not marked stays as it is. You can approve when the list is empty.",
+        found: "The checks ask you to look at", go: "Go to frame", del: "Remove", frames: (a, b) => a === b ? `frame ${a}` : `frames ${a}–${b}`, sure: "Approve exactly this version? An approval file will be downloaded." },
+}[D.lang];
+const $ = id => document.getElementById(id);
+const make = (tag, text, props = {}) => Object.assign(document.createElement(tag), { textContent: text }, props);
+const last = D.frames - 1, video = $("video"), over = $("over"), pen = over.getContext("2d");
+const store = "t3-review:" + D.sourceSha256 + ":" + D.clip;
+let frame = 0, box = null, drag = null, playing = false;
+let marks = [];
+try { marks = JSON.parse(localStorage.getItem(store)) || []; } catch { /* storage is optional */ }
+
+document.documentElement.lang = D.lang;
+document.title = `${D.source} · ${D.clip}`;
+$("title").textContent = document.title;
+document.querySelectorAll("[data-t]").forEach(node => { node.textContent = T[node.dataset.t]; });
+$("note").placeholder = T.note; $("note").setAttribute("aria-label", T.note);
+$("seek").max = $("first").max = $("last").max = last;
+$("seek").setAttribute("aria-label", T.at("", last));
+$("first").setAttribute("aria-label", T.from); $("last").setAttribute("aria-label", T.to);
+[over.width, over.height] = D.size;
+video.src = D.video;
+
+const inputs = D.parts.map(name => {
+  const label = make("label", "", { className: "part" }), input = make("input", "", { type: "checkbox", value: name });
+  input.onchange = draw; label.append(input, name); $("parts").append(label);
+  return input;
+});
+const toWorld = (x, y) => [D.view[0] + x / D.size[0] * D.view[2], D.view[1] + (1 - y / D.size[1]) * D.view[3]];
+const toPixel = (x, y) => [(x - D.view[0]) / D.view[2] * D.size[0], (1 - (y - D.view[1]) / D.view[3]) * D.size[1]];
+const outline = (b, color, dash) => {
+  const [x0, y1] = toPixel(b[0], b[1]), [x1, y0] = toPixel(b[2], b[3]);
+  pen.strokeStyle = color; pen.setLineDash(dash); pen.strokeRect(x0, y0, x1 - x0, y1 - y0);
+};
+function draw() {
+  pen.clearRect(0, 0, over.width, over.height);
+  pen.lineWidth = Math.max(2, over.width / 300);
+  if (!playing) inputs.forEach((input, i) => { if (input.checked && D.boxes[frame][i]) outline(D.boxes[frame][i], "#5ad1c2", [6, 5]); });
+  if (box && !playing) outline(box, "#ffb454", []);
+}
+function show(f, seek = true) {
+  frame = Math.min(last, Math.max(0, f));
+  // Aim at the middle of a frame, so rounding never lands on its neighbour.
+  if (seek) video.currentTime = (frame + .5) / D.fps;
+  $("seek").value = frame; $("at").textContent = T.at(frame, last); draw();
+}
+function setPlaying(on) {
+  playing = on; $("play").textContent = on ? T.pause : T.play;
+  if (on) { video.playbackRate = 1; if (frame >= last) video.currentTime = 0; video.play(); } else { video.pause(); show(frame); }
+}
+const follow = (_, info) => {
+  if (playing) show(Math.round(info.mediaTime * D.fps), false);
+  video.requestVideoFrameCallback(follow);
+};
+if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(follow);
+else video.ontimeupdate = () => { if (playing) show(Math.floor(video.currentTime * D.fps), false); };
+// Seamless clips repeat their first frame at the end, so restart without showing it twice.
+video.onended = () => { if (playing) { video.currentTime = 0; video.play(); } };
+video.onloadeddata = () => show(frame);
+
+const step = by => { if (playing) setPlaying(false); show(frame + by); };
+$("play").onclick = () => setPlaying(!playing);
+$("back").onclick = () => step(-1); $("next").onclick = () => step(1);
+$("seek").oninput = event => { if (playing) setPlaying(false); show(+event.target.value); };
+addEventListener("keydown", event => {
+  if (/TEXTAREA|INPUT|BUTTON/.test(event.target.tagName)) return;
+  const act = { " ": () => setPlaying(!playing), ArrowLeft: () => step(-1), ArrowRight: () => step(1) }[event.key];
+  if (act) { event.preventDefault(); act(); }
+});
+
+const point = event => { const r = over.getBoundingClientRect(); return toWorld((event.clientX - r.left) / r.width * over.width, (event.clientY - r.top) / r.height * over.height); };
+over.onpointerdown = event => { if (playing) setPlaying(false); over.setPointerCapture(event.pointerId); drag = point(event); };
+over.onpointermove = event => {
+  if (!drag) return;
+  const [x, y] = point(event);
+  box = [Math.min(x, drag[0]), Math.min(y, drag[1]), Math.max(x, drag[0]), Math.max(y, drag[1])]; draw();
+};
+over.onpointerup = () => {
+  drag = null;
+  if (!box) return;
+  // Suggest the part that fits the box best; the person can change it.
+  const area = b => Math.max(0, b[2] - b[0]) * Math.max(0, b[3] - b[1]);
+  const scores = D.boxes[frame].map(b => {
+    if (!b) return 0;
+    const both = area([Math.max(b[0], box[0]), Math.max(b[1], box[1]), Math.min(b[2], box[2]), Math.min(b[3], box[3])]);
+    return both / (area(b) + area(box) - both);
+  });
+  const best = scores.indexOf(Math.max(...scores));
+  inputs.forEach((input, i) => { input.checked = scores[i] > 0 && i === best; });
+  $("first").value = Math.max(0, frame - 5); $("last").value = Math.min(last, frame + 5);
+  draw();
+};
+
+function render() {
+  try { localStorage.setItem(store, JSON.stringify(marks)); } catch { /* storage is optional */ }
+  $("list").replaceChildren(...marks.map((mark, i) => {
+    const item = make("li", ""), go = make("button", T.go), del = make("button", T.del);
+    go.onclick = () => { setPlaying(false); box = mark.box; inputs.forEach(input => { input.checked = mark.parts.includes(input.value); }); show(mark.at); };
+    del.onclick = () => { marks.splice(i, 1); render(); };
+    item.append(make("div", `${mark.parts.join(", ")} · ${T.frames(...mark.frames)}`), make("div", mark.note, { className: "note dim" }), go, " ", del);
+    return item;
+  }));
+  $("none").hidden = marks.length > 0; $("save").disabled = !marks.length; $("approve").disabled = marks.length > 0;
+  $("bands").replaceChildren(...[...marks.map(m => [m.frames, "#ffb454", m.note]), ...D.findings.map(f => [f.frames, "#ff7a7a", f.message])].map(([[a, b], color, title]) => {
+    const band = make("button", "", { title }); band.setAttribute("aria-label", `${T.frames(a, b)}: ${title}`);
+    Object.assign(band.style, { left: a / last * 100 + "%", width: Math.max(b - a, .5) / last * 100 + "%", background: color });
+    band.onclick = () => { setPlaying(false); show(a); };
+    return band;
+  }));
+}
+$("add").onclick = () => {
+  const parts = inputs.filter(input => input.checked).map(input => input.value), first = +$("first").value, end = +$("last").value;
+  const ranged = $("first").value !== "" && $("last").value !== "" && Number.isInteger(first) && Number.isInteger(end) && 0 <= first && first <= end && end <= last;
+  $("why").textContent = !parts.length ? T.pick : !ranged ? T.range : "";
+  if ($("why").textContent) return;
+  marks.push({ frames: [first, end], at: frame, box: box && box.map(v => Math.round(v * 10) / 10), parts, note: $("note").value.trim() });
+  box = null; $("note").value = ""; inputs.forEach(input => { input.checked = false; }); render(); draw();
+};
+function download(name, decision) {
+  const body = { schema: D.schema, source: D.source, sourceSha256: D.sourceSha256, clip: D.clip, fps: D.fps, decision, marks };
+  const link = make("a", "", { href: URL.createObjectURL(new Blob([JSON.stringify(body, null, 1) + "\n"], { type: "application/json" })), download: name });
+  link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+const stem = D.source.replace(/\.json$/i, "");
+$("save").onclick = () => download(`${stem}-marks.json`, "changes");
+$("approve").onclick = () => { if (confirm(T.sure)) download(`${stem}-approval.json`, "approved"); };
+
+$("machine").hidden = !D.findings.length;
+$("found").replaceChildren(...D.findings.map(f => {
+  const item = make("li", ""), go = make("button", T.go);
+  go.onclick = () => { setPlaying(false); show(f.frames[0]); };
+  item.append(make("div", `${f.parts.join(", ")} · ${T.frames(...f.frames)}`), make("div", f.message, { className: "dim" }), go);
+  return item;
+}));
+$("play").textContent = T.play;
+render(); show(0);
+</script>
+</html>

@@ -7,9 +7,7 @@ T3 cung cấp các skill hỗ trợ art, animation, VFX và công việc kỹ th
 | Skill | Dùng khi |
 | --- | --- |
 | [`t3-help`](.agents/skills/t3-help/SKILL.md) | Tìm hướng dẫn cài đặt và sử dụng |
-| [`t3-task-workflow`](.agents/skills/t3-task-workflow/SKILL.md) | Thực hiện và kiểm tra thay đổi trong dự án |
-| [`t3-token-budget`](.agents/skills/t3-token-budget/SKILL.md) | Chọn ngữ cảnh và model, kiểm cache và giữ bằng chứng khi chuyển phiên |
-| [`t3-project-onboarding`](.agents/skills/t3-project-onboarding/SKILL.md) | Xác định nguồn và phiên bản của dự án |
+| [`t3-review-loop`](.agents/skills/t3-review-loop/SKILL.md) | Làm hoặc sửa clip Spine theo vòng: soát bằng số, xem 1×, đánh dấu đúng khung, chỉ sửa chỗ đó, bàn giao |
 | [`t3-animation-fundamentals`](.agents/skills/t3-animation-fundamentals/SKILL.md) | Chọn timing, spacing và pose chính cho animation và hiệu ứng. Tra [easing và thời lượng cho UI game](.agents/skills/t3-animation-fundamentals/references/ui-motion-easing.md). |
 | [`t3-unity-animation`](.agents/skills/t3-unity-animation/SKILL.md) | Thiết lập Animator, Blend Tree, Timeline và Animation Events, kiểm tween UI và đo hiệu năng animation trên mobile |
 | [`t3-spine-unity-runtime`](.agents/skills/t3-spine-unity-runtime/SKILL.md) | Cài và nhập spine-unity, chọn renderer và kiểm mix, track, event, skin |

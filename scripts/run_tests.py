@@ -6,6 +6,7 @@ on Windows. On other systems the T3 and Lab suites use Python and Git.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import re
@@ -32,7 +33,7 @@ def lab_jobs() -> list[tuple[str, list[str], Path]]:
         if "vendor" in path.parts or "node_modules" in path.parts:
             continue
         command = [sys.executable, "-B", "-m", "unittest", "discover",
-                   "-s", str(path.parent), "-p", path.name]
+                   "-s", str(path.parent), "-p", path.name, "-v"]
         jobs.append((f"lab/{rel}", command, base))
     return jobs
 
@@ -64,6 +65,9 @@ def main() -> int:
         found = re.search(r"Ran (\d+) tests?", text)
         tests += int(found.group(1)) if found else 0
         skipped += sum(int(count) for count in re.findall(r"\bskipped=(\d+)\b", text))
+        reasons = Counter(re.findall(r"\.\.\. skipped (.+)", text))
+        for reason, count in reasons.items():
+            print(f"SKIP {label} ({count}): {reason.strip()[1:-1]}", flush=True)
         if code:
             failed.append(label)
             print(f"FAIL {label}\n{text[-3000:]}\n", flush=True)
