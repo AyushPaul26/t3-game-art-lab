@@ -238,6 +238,42 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(len(list((out / "images").iterdir())), 5)
         self.assertEqual(self.run_loop(*base, self.saved(source, "approved"))[0], 2)
 
+    def test_commands_preserve_spaces_and_accents_in_paths(self):
+        original = LANTERN / "lantern-v3.json"
+        folder = self.home / "dự án đèn"
+        folder.mkdir()
+        source = folder / "đèn lồng 2.json"
+        source.write_bytes(original.read_bytes())
+        digest = loop.sha256(source)
+
+        report = folder / "kết quả.json"
+        code, _, err = self.run_loop("check", source, "--clip", "gust", "--loop", "--json", report)
+        self.assertEqual(code, 0, err)
+        result = json.loads(report.read_text(encoding="utf-8"))
+        self.assertEqual(result["source"], source.name)
+        self.assertEqual(result["sourceSha256"], digest)
+        self.assertEqual(result["findings"], [])
+
+        preview = self.preview(source)
+        named_preview = folder / "xem trước"
+        preview.rename(named_preview)
+        code, _, err = self.run_loop("page", source, "--clip", "gust", "--loop", "--preview", named_preview, "--lang", "en")
+        self.assertEqual(code, 0, err)
+        html = (named_preview / "review.html").read_text(encoding="utf-8")
+        self.assertIn(json.dumps(source.name, ensure_ascii=False), html)
+        self.assertIn(digest, html)
+
+        out = folder / "bàn giao"
+        approval = self.saved(source, "approved")
+        code, _, err = self.run_loop("handoff", source, "--clip", "gust", "--loop",
+                                     "--images", LANTERN / "images", "--output", out, "--approval", approval,
+                                     "--preview", named_preview)
+        self.assertEqual(code, 0, err)
+        self.assertEqual((out / source.name).read_bytes(), original.read_bytes())
+        self.assertEqual((out / "review" / "clip.mp4").read_bytes(), b"video")
+        self.assertIn(f"| {source.name} | `{digest}` |", (out / "HANDOFF.md").read_text(encoding="utf-8"))
+        self.assertEqual(source.read_bytes(), original.read_bytes())
+
     def test_marks_must_fit_the_clip(self):
         source = LANTERN / "lantern-v2.json"
         for mark in ({"frames": [90, 200], "parts": ["tassel"], "note": ""}, {"frames": [1, 2], "parts": ["door"], "note": ""}):
